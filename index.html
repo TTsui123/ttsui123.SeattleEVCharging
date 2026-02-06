@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Seattle EV Charger Map by Tommy Tsui</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.8.1/mapbox-gl.css" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    #map {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+    }
+
+    #menu {
+        background: #fff;
+        position: absolute;
+        z-index: 1;
+        top: 10px;
+        right: 10px;
+        border-radius: 3px;
+        width: 160px;
+        border: 1px solid rgba(0, 0, 0, 0.4);
+        font-family: 'Open Sans', sans-serif;
+    }
+
+    #menu a {
+        font-size: 13px;
+        color: #404040;
+        display: block;
+        margin: 0;
+        padding: 10px;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+        text-align: center;
+    }
+
+    #menu a:last-child {
+        border: none;
+    }
+
+    #menu a:hover {
+        background-color: #f8f8f8;
+        color: #404040;
+    }
+
+    #menu a.active {
+        background-color: #3887be;
+        color: #ffffff;
+    }
+
+    #menu a.active:hover {
+        background: #3074a4;
+    }
+</style>
+
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.8.1/mapbox-gl.js"></script>
+
+</head>
+
+<body>
+
+<nav id="menu"></nav>
+<div id="map"></div>
+
+<script type="text/javascript">
+
+    mapboxgl.accessToken = 'pk.eyJ1IjoidHRzdWkxMjMiLCJhIjoiY21sMXF2dzBqMGF5eTNmb2tpcmpwYWI0NSJ9.SvNkLh4rFRPAttTFGwFLlA';
+
+    let map = new mapboxgl.Map({
+        container: 'map',
+        style: 'mapbox://styles/mapbox/light-v10',
+        zoom: 11,
+        center: [-122.33, 47.61]
+    });
+
+    map.addControl(new mapboxgl.NavigationControl());
+    map.addControl(new mapboxgl.ScaleControl());
+
+    map.on('load', () => {
+
+        map.addSource('basemap_tiles', {
+            type: 'raster',
+            tiles: [
+                'assets/Basemap/{z}/{x}/{y}.png'
+            ],
+            tileSize: 256
+        });
+
+        map.addSource('ev_tiles', {
+            type: 'raster',
+            tiles: [
+                'assets/EV_Charger_Type/{z}/{x}/{y}.png'
+            ],
+            tileSize: 256
+        });
+
+        map.addSource('combine_tiles', {
+            type: 'raster',
+            tiles: [
+                'assets/Combine/{z}/{x}/{y}.png'
+            ],
+            tileSize: 256
+        });
+
+        map.addSource('theme_tiles', {
+            type: 'raster',
+            tiles: [
+                'assets/Theme/{z}/{x}/{y}.png'
+            ],
+            tileSize: 256
+        });
+
+        map.addLayer({
+            id: 'Basemap',
+            type: 'raster',
+            source: 'basemap_tiles',
+            layout: {
+                visibility: 'visible'
+            }
+        });
+
+        map.addLayer({
+            id: 'EV_Chargers',
+            type: 'raster',
+            source: 'ev_tiles',
+            layout: {
+                visibility: 'none'
+            }
+        });
+
+        map.addLayer({
+            id: 'Combine',
+            type: 'raster',
+            source: 'combine_tiles',
+            layout: {
+                visibility: 'none'
+            }
+        });
+
+        map.addLayer({
+            id: 'Theme',
+            type: 'raster',
+            source: 'theme_tiles',
+            layout: {
+                visibility: 'none'
+            }
+        });
+
+    });
+
+    map.on('idle', () => {
+
+        if (!map.getLayer('Basemap') ||
+            !map.getLayer('EV_Chargers') ||
+            !map.getLayer('Combine') ||
+            !map.getLayer('Theme')) {
+            return;
+        }
+
+        const toggleableLayerIds = [
+            'Basemap',
+            'EV_Chargers',
+            'Combine',
+            'Theme'
+        ];
+
+        for (const id of toggleableLayerIds) {
+
+            if (document.getElementById(id)) {
+                continue;
+            }
+
+            const link = document.createElement('a');
+            link.id = id;
+            link.href = '#';
+            link.textContent = id;
+
+            if (id === 'Basemap') {
+                link.className = 'active';
+            }
+
+            link.onclick = function (e) {
+                const clickedLayer = this.textContent;
+                e.preventDefault();
+                e.stopPropagation();
+
+                const visibility = map.getLayoutProperty(
+                    clickedLayer,
+                    'visibility'
+                );
+
+                if (visibility === 'visible') {
+                    map.setLayoutProperty(clickedLayer, 'visibility', 'none');
+                    this.className = '';
+                } else {
+                    this.className = 'active';
+                    map.setLayoutProperty(
+                        clickedLayer,
+                        'visibility',
+                        'visible'
+                    );
+                }
+            };
+
+            const layers = document.getElementById('menu');
+            layers.appendChild(link);
+        }
+    });
+
+</script>
+
+</body>
+
+</html>
