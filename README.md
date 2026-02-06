@@ -2,13 +2,13 @@
 
 ## Web Map URL
 
-[https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY_NAME](https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY_NAME)
+[https://ttsui123.github.io/ttsui123.SeattleEVCharging/](https://ttsui123.github.io/ttsui123.SeattleEVCharging/)
 
 ---
 
 ## Study Area
 
-This web map examines the Seattle metropolitan area in Washington State. The project focuses on urban infrastructure and transportation accessibility, specifically highlighting the distribution of public electric vehicle (EV) charging stations and their relationship to the surrounding built environment.
+This web mapping project focuses on the Seattle metropolitan area in Washington State. The study area highlights urban transportation infrastructure, with a particular emphasis on the spatial distribution and accessibility of public electric vehicle (EV) charging stations across the city.
 
 ---
 
@@ -16,7 +16,7 @@ This web map examines the Seattle metropolitan area in Washington State. The pro
 
 ### Tileset 1 – Basemap
 
-This tileset is a customized basemap derived from Mapbox Streets. The basemap was styled to improve visual clarity by simplifying color schemes, adjusting road hierarchies, and refining label fonts. It provides geographic context for thematic overlays.
+This tileset is a customized basemap derived from Mapbox Streets. The basemap was styled to enhance visual clarity and reduce cartographic noise through simplified land colors, softened road hierarchies, and refined label fonts. It provides the geographic context necessary for interpreting thematic overlays.
 
 **Zoom Levels:** 11–15
 
@@ -24,7 +24,7 @@ This tileset is a customized basemap derived from Mapbox Streets. The basemap wa
 
 ### Tileset 2 – EV Charger Types
 
-This thematic tileset visualizes public electric vehicle charging stations across Seattle. The dataset was symbolized using categorized styling based on the `ev_connect` attribute field, allowing different charger types—such as Level 2, DC Fast, and Tesla connectors—to be visually distinguished.
+This thematic tileset visualizes public EV charging stations throughout Seattle. The dataset was symbolized using categorized styling based on the `ev_connect` attribute field, allowing charger types—such as Level 2, DC Fast, and Tesla connectors—to be distinguished visually through color and symbol variation.
 
 **Zoom Levels:** 11–15
 
@@ -32,7 +32,7 @@ This thematic tileset visualizes public electric vehicle charging stations acros
 
 ### Tileset 3 – Combined Layer
 
-This tileset integrates the customized basemap with the EV charging station dataset. By overlaying categorized charger types on geographic context, the map enables spatial interpretation of charging accessibility relative to roads, land use, and urban density.
+This tileset integrates the customized basemap with the EV charging dataset. By overlaying categorized charging infrastructure onto the geographic context, the map enables spatial interpretation of charging accessibility relative to road networks, land use, and urban density.
 
 **Zoom Levels:** 11–15
 
@@ -40,7 +40,7 @@ This tileset integrates the customized basemap with the EV charging station data
 
 ### Tileset 4 – Themed Basemap
 
-The fourth tileset presents a themed basemap designed in Mapbox Studio. The design emphasizes sustainability through the use of green land tones, teal water features, adjusted iconography, and refined typography, supporting the broader narrative of clean energy infrastructure.
+The fourth tileset presents a themed basemap designed in Mapbox Studio. The design emphasizes sustainability and clean energy through the use of green land tones, teal water features, adjusted iconography, and refined typography. This thematic styling supports the environmental narrative of electric vehicle infrastructure development.
 
 **Zoom Levels:** 11–15
 
@@ -68,15 +68,14 @@ The fourth tileset presents a themed basemap designed in Mapbox Studio. The desi
 
 ## Data Sources
 
-* Public EV Charging Stations — Seattle Open Data Portal
+* Public EV Charging Stations Dataset — Seattle Open Data Portal
+(https://hub.arcgis.com/datasets/3d6352112603498094aa694e7888ae86_0/explore?layer=1&location=47.278950%2C-120.853200%2C7)
 * Mapbox Studio Basemap Layers
-* OpenStreetMap Contributors
 
 ---
 
 ## Tools and Technologies
 
-* QGIS (Tile generation using QMetaTiles / QTiles)
-* Mapbox Studio (Basemap styling)
-* Mapbox GL JS (Web map visualization)
-* GitHub Pages (Web hosting)
+* QGIS (Tile generation using QMetaTiles)
+* Mapbox Studio (Basemap styling and theme design)
+* Mapbox GL JS 
